@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadox - Modern Products</title>
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #333; background: #f5f5f5; }
+
+/* LOGIN PAGE */
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-box {
+    background: white;
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 28px;
+    color: #333;
+}
+
+.login-box .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.login-box label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.login-box button {
+    width: 100%;
+    padding: 12px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-box button:hover {
+    background: #5568d3;
+}
+
+.login-error {
+    color: #e74c3c;
+    font-size: 13px;
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.demo-creds {
+    background: #f0f7ff;
+    border: 1px solid #b3d9ff;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    font-size: 12px;
+    color: #333;
+}
+
+.demo-creds strong { display: block; margin-bottom: 0.5rem; }
+
+/* ADMIN DASHBOARD */
+.dashboard {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+    background: #f5f5f5;
+}
+
+.sidebar {
+    background: white;
+    border-right: 1px solid #e0e0e0;
+    padding: 2rem 0;
+    position: fixed;
+    width: 220px;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.sidebar-header {
+    padding: 0 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.sidebar-header h2 {
+    font-size: 18px;
+    color: #667eea;
+}
+
+.sidebar-header p {
+    font-size: 12px;
+    color: #999;
+    margin-top: 0.5rem;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0 1rem;
+}
+
+.menu-item {
+    padding: 12px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu-item:hover {
+    background: #f5f5f5;
+    color: #333;
+}
+
+.menu-item.active {
+    background: #f0f7ff;
+    color: #667eea;
+    border-left-color: #667eea;
+    font-weight: 600;
+}
+
+.logout-btn {
+    padding: 10px 15px;
+    background: #fee;
+    color: #c33;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    margin: 2rem 1rem 0;
+    width: calc(100% - 2rem);
+}
+
+.main-content {
+    margin-left: 220px;
+    padding: 2rem;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: #333;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+}
+
+.btn-secondary {
+    background: white;
+    color: #667eea;
+    border: 1px solid #667eea;
+}
+
+.btn-secondary:hover {
+    background: #f0f7ff;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+}
+
+.btn-small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.product-header {
+    margin-bottom: 1rem;
+}
+
+.product-name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 0.3rem;
+}
+
+.product-price {
+    font-size: 18px;
+    color: #667eea;
+    font-weight: 700;
+}
+
+.product-meta {
+    font-size: 12px;
+    color: #999;
+    margin: 1rem 0;
+    display: flex;
+    gap: 1rem;
+}
+
+.product-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.product-actions button {
+    flex: 1;
+    padding: 8px;
+    font-size: 12px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+.inquiries-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.inquiry-card {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.inquiry-name {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.inquiry-email {
+    font-size: 13px;
+    color: #667eea;
+    margin-bottom: 0.8rem;
+}
+
+.inquiry-message {
+    color: #666;
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+.inquiry-time {
+    font-size: 12px;
+    color: #999;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: #999;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 1rem;
+}
+
+.store-frontend {
+    background: white;
+}
+
+.store-header {
+    background: white;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 1.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.store-header .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.store-header nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.store-header a {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.store-header a:hover {
+    color: #667eea;
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.store-content {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.store-section h2 {
+    font-size: 32px;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.store-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.store-product-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.store-product-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.store-product-image {
+    width: 100%;
+    height: 180px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.store-product-info {
+    padding: 1.5rem;
+}
+
+.store-product-name {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 0.5rem;
+}
+
+.store-product-price {
+    font-size: 18px;
+    color: #667eea;
+    font-weight: 700;
+}
+
+.store-footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .dashboard { grid-template-columns: 1fr; }
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .main-content { margin-left: 0; }
+    .page-header { flex-direction: column; gap: 1rem; }
+    .store-header { flex-direction: column; gap: 1rem; }
+    .store-header nav { flex-direction: column; gap: 1rem; }
+    .products-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+}
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-container">
+    <div class="login-box">
+        <h1>Gadox Admin</h1>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="admin@gadox.com">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="password123">
+        </div>
+        <button onclick="handleLogin()">Login</button>
+        <div id="loginError"></div>
+        <div class="demo-creds">
+            <strong>Demo Credentials:</strong>
+            Email: admin@gadox.com<br>
+            Password: password123
+        </div>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="dashboardPage" style="display: none;" class="dashboard">
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>GADOX</h2>
+            <p id="userEmail">admin</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-item active" onclick="switchView('dashboard')">📊 Dashboard</div>
+            <div class="menu-item" onclick="switchView('products')">📦 Products</div>
+            <div class="menu-item" onclick="switchView('inquiries')">💬 Inquiries</div>
+            <div class="menu-item" onclick="switchView('store')">🛍️ View Store</div>
+            <div class="menu-item" onclick="switchView('settings')">⚙️ Settings</div>
+        </div>
+        <button class="logout-btn" onclick="handleLogout()">Logout</button>
+    </div>
+
+    <div class="main-content">
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="panel active">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total products</div>
+                    <div class="stat-value" id="statProducts">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Customer inquiries</div>
+                    <div class="stat-value" id="statInquiries">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Store status</div>
+                    <div class="stat-value">🟢 Live</div>
+                </div>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <h3 style="margin-bottom: 1rem;">Quick actions</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    <button class="btn btn-secondary" onclick="switchView('products'); setTimeout(() => document.getElementById('addProductBtn').click(), 100)">+ Add new product</button>
+                    <button class="btn btn-secondary" onclick="switchView('inquiries')">View customer inquiries</button>
+                    <button class="btn btn-secondary" onclick="exportData()">📥 Export store data</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products View -->
+        <div id="productsView" class="panel">
+            <div class="page-header">
+                <h1>Products</h1>
+                <button class="btn btn-primary" id="addProductBtn" onclick="openAddProductModal()">+ Add product</button>
+            </div>
+            <div id="productsContainer" class="products-grid"></div>
+        </div>
+
+        <!-- Inquiries View -->
+        <div id="inquiriesView" class="panel">
+            <div class="page-header">
+                <h1>Customer Inquiries</h1>
+            </div>
+            <div id="inquiriesContainer" class="inquiries-list"></div>
+        </div>
+
+        <!-- Store View -->
+        <div id="storeView" class="panel">
+            <div class="store-frontend">
+                <div class="store-header">
+                    <div class="logo">GADOX</div>
+                    <nav>
+                        <a href="#products">Products</a>
+                        <a href="#about">About</a>
+                        <a href="#contact">Contact</a>
+                    </nav>
+                </div>
+
+                <div class="hero">
+                    <h1>Modern design. Timeless quality.</h1>
+                    <p>Curated products for the discerning customer</p>
+                </div>
+
+                <div class="store-content">
+                    <div class="store-section">
+                        <h2>Featured products</h2>
+                        <div id="storeProductsContainer" class="store-products"></div>
+                    </div>
+                </div>
+
+                <div class="store-footer">
+                    <p>&copy; 2024 Gadox. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings View -->
+        <div id="settingsView" class="panel">
+            <div class="page-header">
+                <h1>Settings</h1>
+            </div>
+            <div style="background: white; padding: 2rem; border-radius: 8px; max-width: 600px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <h3 style="margin-bottom: 1.5rem;">Store information</h3>
+                <div class="form-group">
+                    <label>Store name</label>
+                    <input type="text" id="storeName" value="Gadox">
+                </div>
+                <div class="form-group">
+                    <label>Store email</label>
+                    <input type="email" id="storeEmail" value="hello@gadox.com">
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()">Save settings</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Product Modal -->
+<div id="productModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span id="modalTitle">Add product</span>
+            <button class="close-btn" onclick="closeProductModal()">×</button>
+        </div>
+        <div class="form-group">
+            <label>Product name</label>
+            <input type="text" id="productName" placeholder="e.g. Precision watch">
+        </div>
+        <div class="form-group">
+            <label>Price ($)</label>
+            <input type="number" id="productPrice" placeholder="299" step="0.01">
+        </div>
+        <div class="form-group">
+            <label>Category</label>
+            <input type="text" id="productCategory" placeholder="e.g. Electronics">
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea id="productDescription" placeholder="Product details..."></textarea>
+        </div>
+        <div class="form-group">
+            <label>Stock</label>
+            <input type="number" id="productStock" placeholder="10">
+        </div>
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveProduct()">Save product</button>
+            <button class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Initialize data
+const defaultProducts = [
+    { id: 1, name: 'Precision watch', price: 299, category: 'Accessories', description: 'Premium timepiece', stock: 5 },
+    { id: 2, name: 'Audio pro', price: 399, category: 'Electronics', description: 'Professional audio headphones', stock: 8 },
+    { id: 3, name: 'Device stand', price: 79, category: 'Accessories', description: 'Minimalist aluminum stand', stock: 15 },
+    { id: 4, name: 'Fast charger', price: 149, category: 'Electronics', description: 'USB-C fast charging', stock: 12 }
+];
+
+let products = JSON.parse(localStorage.getItem('gadoxProducts')) || defaultProducts;
+let inquiries = JSON.parse(localStorage.getItem('gadoxInquiries')) || [];
+let editingId = null;
+let currentUser = null;
+
+// Authentication
+function handleLogin() {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+
+    if (email === 'admin@gadox.com' && password === 'password123') {
+        currentUser = email;
+        localStorage.setItem('gadoxUser', email);
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('dashboardPage').style.display = 'grid';
+        document.getElementById('userEmail').textContent = email;
+        renderProducts();
+        renderInquiries();
+        renderStoreProducts();
+        updateStats();
+    } else {
+        document.getElementById('loginError').innerHTML = '<div class="login-error">Invalid credentials</div>';
+    }
+}
+
+function handleLogout() {
+    localStorage.removeItem('gadoxUser');
+    currentUser = null;
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('dashboardPage').style.display = 'none';
+    document.getElementById('loginEmail').value = '';
+    document.getElementById('loginPassword').value = '';
+    document.getElementById('loginError').innerHTML = '';
+}
+
+// Check if user is already logged in
+if (localStorage.getItem('gadoxUser')) {
+    currentUser = localStorage.getItem('gadoxUser');
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('dashboardPage').style.display = 'grid';
+    document.getElementById('userEmail').textContent = currentUser;
+    renderProducts();
+    renderInquiries();
+    renderStoreProducts();
+    updateStats();
+}
+
+function switchView(viewName) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(viewName + 'View').classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+    event.target.classList.add('active');
+}
+
+function renderProducts() {
+    const container = document.getElementById('productsContainer');
+    if (products.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><p>No products yet. Add your first product!</p></div>';
+        return;
+    }
+    container.innerHTML = products.map(p => `
+        <div class="product-card">
+            <div class="product-header">
+                <div class="product-name">${p.name}</div>
+                <div class="product-price">$${p.price.toFixed(2)}</div>
+            </div>
+            <div class="product-meta">
+                <span>📦 Stock: ${p.stock}</span>
+                <span>🏷️ ${p.category}</span>
+            </div>
+            <p style="font-size: 13px; color: #666; margin: 1rem 0;">${p.description}</p>
+            <div class="product-actions">
+                <button class="btn btn-secondary btn-small" onclick="editProduct(${p.id})">Edit</button>
+                <button class="btn btn-danger btn-small" onclick="deleteProduct(${p.id})">Delete</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderStoreProducts() {
+    const container = document.getElementById('storeProductsContainer');
+    if (products.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #999;">No products available</p>';
+        return;
+    }
+    container.innerHTML = products.map(p => `
+        <div class="store-product-card">
+            <div class="store-product-image">📦</div>
+            <div class="store-product-info">
+                <div class="store-product-name">${p.name}</div>
+                <div class="store-product-price">$${p.price.toFixed(2)}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderInquiries() {
+    const container = document.getElementById('inquiriesContainer');
+    if (inquiries.length === 0) {
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💬</div><p>No inquiries yet</p></div>';
+        return;
+    }
+    container.innerHTML = inquiries.map((inq, i) => `
+        <div class="inquiry-card">
+            <div class="inquiry-name">${inq.name}</div>
+            <div class="inquiry-email">✉️ ${inq.email}</div>
+            <div class="inquiry-message">${inq.message}</div>
+            <div class="inquiry-time">📅 ${inq.timestamp}</div>
+            <button class="btn btn-danger btn-small" style="margin-top: 1rem; width: 100%;" onclick="deleteInquiry(${i})">Delete</button>
+        </div>
+    `).join('');
+}
+
+function openAddProductModal() {
+    editingId = null;
+    document.getElementById('modalTitle').textContent = 'Add product';
+    document.getElementById('productName').value = '';
+    document.getElementById('productPrice').value = '';
+    document.getElementById('productCategory').value = '';
+    document.getElementById('productDescription').value = '';
+    document.getElementById('productStock').value = '';
+    document.getElementById('productModal').classList.add('active');
+}
+
+function editProduct(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    editingId = id;
+    document.getElementById('modalTitle').textContent = 'Edit product';
+    document.getElementById('productName').value = product.name;
+    document.getElementById('productPrice').value = product.price;
+    document.getElementById('productCategory').value = product.category;
+    document.getElementById('productDescription').value = product.description;
+    document.getElementById('productStock').value = product.stock;
+    document.getElementById('productModal').classList.add('active');
+}
+
+function closeProductModal() {
+    document.getElementById('productModal').classList.remove('active');
+}
+
+function saveProduct() {
+    const name = document.getElementById('productName').value.trim();
+    const price = parseFloat(document.getElementById('productPrice').value);
+    const category = document.getElementById('productCategory').value.trim();
+    const description = document.getElementById('productDescription').value.trim();
+    const stock = parseInt(document.getElementById('productStock').value);
+
+    if (!name || !price || !category || stock < 0) {
+        alert('Please fill in all fields correctly');
+        return;
+    }
+
+    if (editingId) {
+        const product = products.find(p => p.id === editingId);
+        product.name = name;
+        product.price = price;
+        product.category = category;
+        product.description = description;
+        product.stock = stock;
+    } else {
+        products.push({
+            id: Date.now(),
+            name, price, category, description, stock
+        });
+    }
+
+    localStorage.setItem('gadoxProducts', JSON.stringify(products));
+    closeProductModal();
+    renderProducts();
+    renderStoreProducts();
+    updateStats();
+}
+
+function deleteProduct(id) {
+    if (confirm('Delete this product?')) {
+        products = products.filter(p => p.id !== id);
+        localStorage.setItem('gadoxProducts', JSON.stringify(products));
+        renderProducts();
+        renderStoreProducts();
+        updateStats();
+    }
+}
+
+function deleteInquiry(index) {
+    inquiries.splice(index, 1);
+    localStorage.setItem('gadoxInquiries', JSON.stringify(inquiries));
+    renderInquiries();
+    updateStats();
+}
+
+function updateStats() {
+    document.getElementById('statProducts').textContent = products.length;
+    document.getElementById('statInquiries').textContent = inquiries.length;
+}
+
+function saveSettings() {
+    alert('Settings saved successfully!');
+}
+
+function exportData() {
+    const data = { products, inquiries, timestamp: new Date().toISOString() };
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `gadox-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.click();
+}
+
+// Add inquiry function for contact form
+function addInquiry(name, email, message) {
+    inquiries.push({
+        name, email, message,
+        timestamp: new Date().toLocaleString()
+    });
+    localStorage.setItem('gadoxInquiries', JSON.stringify(inquiries));
+    renderInquiries();
+    updateStats();
+}
+
+// Allow Enter key in login
+document.addEventListener('DOMContentLoaded', () => {
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+    loginPassword.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
+});
+</script>
+
+</body>
+</html>
