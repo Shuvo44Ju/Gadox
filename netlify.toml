@@ -1,0 +1,72 @@
+# ============================================================
+# Gadox — Netlify configuration
+# Static single-file site (no framework, no build step).
+# Publish directory is the project root (".") containing index.html.
+# ============================================================
+
+[build]
+  # No build command — the site is a plain static HTML file.
+  command = ""
+  # index.html lives at the project root.
+  publish = "."
+
+[functions]
+  # Serverless backend (added for the Supabase migration).
+  # The function source lives in netlify/functions/.
+  directory = "netlify/functions"
+  # esbuild bundler: bundles @supabase/supabase-js into the function.
+  node_bundler = "esbuild"
+
+# ------------------------------------------------------------
+# API proxy (MUST come BEFORE the SPA catch-all below!)
+# Exposes the serverless API at the friendly /api/* path and,
+# critically, force = true prevents the catch-all redirect below
+# from shadowing the function endpoint.
+# Without this, GET /.netlify/functions/gadox-api/* gets rewritten
+# to index.html (200) and POST returns 404 — the bug fixed in v17.
+# ------------------------------------------------------------
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/gadox-api/:splat"
+  status = 200
+  force = true
+
+# ------------------------------------------------------------
+# SPA / catch-all routing
+# The site uses HASH-based routing (#/products/..., #/cart, ...),
+# so the hash never reaches the server and direct refreshes of
+# those URLs always work. As a safety net, any other path is
+# rewritten to index.html with HTTP 200 (no 404s).
+# ------------------------------------------------------------
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# ------------------------------------------------------------
+# Caching headers
+# - Long cache for images (logo, favicon, product images).
+# - index.html is always revalidated so new deploys are picked up.
+# ------------------------------------------------------------
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# ------------------------------------------------------------
+# Security headers (static site — see note in DEPLOYMENT.md)
+# X-Frame-Options is intentionally ALLOWALL so the WhatsApp
+# button and embeds work; tighten it if you don't need that.
+# ------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "ALLOWALL"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

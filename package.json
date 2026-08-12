@@ -1,0 +1,31 @@
+{
+  "name": "gadox",
+  "version": "1.0.0",
+  "description": "Gadox — static single-file e-commerce site (plain HTML/CSS/JS, no framework, no build step, no backend). Cart/wishlist/orders are localStorage-only; payment is COD + manual bKash/Nagad TrxID + WhatsApp confirmation.",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "dev": "npx --yes serve . -l 3000",
+    "validate": "node scripts/validate.js",
+    "build": "node scripts/validate.js",
+    "export:products": "node scripts/export-products.js",
+    "functions:dev": "netlify functions:serve",
+    "deploy": "node scripts/validate.js && echo \"No build step — drag-and-drop the folder at https://app.netlify.com/drop\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "gadox",
+    "ecommerce",
+    "static-site",
+    "netlify",
+    "honor",
+    "netis"
+  ],
+  "license": "UNLICENSED"
+}
